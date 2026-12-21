@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Gmail Automation &amp; Huger Backup — Wei Alexander Xin</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+      overflow-wrap: break-word;
+    }
+    header {
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 12px;
+      max-width: 100%;
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: clamp(1.45rem, 5vw, 1.95rem);
+      line-height: 1.25;
+      margin: 0 0 0.75rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 0.6rem;
+      color: var(--text);
+    }
+    p { margin: 0 0 0.9rem; color: #cbd5e1; }
+    .lead { font-size: 1.05rem; color: #e2e8f0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.25rem;
+      color: #cbd5e1;
+    }
+    li { margin-bottom: 0.4rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="eyebrow">Single-Owner Personal Automation Utilities</span>
+      <h1>Personal Gmail Automation &amp; Sinan Tianji / Huger Backup</h1>
+      <p class="lead">
+        Homepage and Google OAuth documentation for personal, single-user automation utilities
+        maintained by Wei Alexander Xin (<code>eggrollofchaos</code>). These applications are not
+        commercial products and do not onboard external users; they run locally on the owner's
+        workstation against the owner's own Google account.
+      </p>
+      <nav aria-label="Primary links">
+        <a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a>
+        <a href="https://github.com/eggrollofchaos">GitHub Profile</a>
+        <a href="https://arxiv.org/a/xin_w_1">Publications (arXiv)</a>
+      </nav>
+    </header>
+
+    <section class="card" aria-labelledby="gmail-app">
+      <h2 id="gmail-app">Personal Gmail Automation</h2>
+      <p>
+        <strong>Personal Gmail Automation</strong> is a private local workflow tool that helps the
+        account owner triage inbox notifications, organize filters and labels, archive routine
+        automated receipts, and maintain personal email hygiene via the Google Gmail API.
+      </p>
+      <ul>
+        <li><strong>Scope of use:</strong> Operated solely by the developer on their own personal Gmail mailbox.</li>
+        <li><strong>Execution environment:</strong> Runs locally via authenticated OAuth 2.0 credentials stored on disk with owner-only permissions.</li>
+        <li><strong>No third-party access:</strong> No external server, multi-tenant backend, advertising, or third-party data sharing.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="backup-app">
+      <h2 id="backup-app">Sinan Tianji — Huger Backup</h2>
+      <p>
+        <strong>Sinan Tianji (Huger Backup)</strong> is a personal local backup utility using
+        <code>rclone</code> with client-side encryption (<code>rclone crypt</code>) to mirror
+        selected folders from a local external drive to a dedicated folder in the owner's own
+        Google Drive via the Google Drive API.
+      </p>
+      <ul>
+        <li><strong>Scope of use:</strong> Automated personal off-site backup strictly within the owner's Google Drive account.</li>
+        <li><strong>Client-side protection:</strong> Backed-up files are encrypted locally prior to upload.</li>
+        <li><strong>No third-party access:</strong> Credentials remain local; data is never shared with or accessible to third parties.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="privacy-summary">
+      <h2 id="privacy-summary">Privacy &amp; Google API User Data Policy</h2>
+      <p>
+        Both <strong>Personal Gmail Automation</strong> and <strong>Sinan Tianji (Huger Backup)</strong>
+        adhere strictly to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        including the Limited Use requirements. Full details on data accessed, local retention,
+        and revocation are published in our dedicated
+        <a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a>.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        Maintained by Wei Alexander Xin &middot; Contact:
+        <a href="mailto:wei.alex.xin@gmail.com">wei.alex.xin@gmail.com</a> &middot;
+        <a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
