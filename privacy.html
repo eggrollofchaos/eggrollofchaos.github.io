@@ -242,34 +242,34 @@
       <div class="notice" role="region" aria-label="Single-owner personal scope">
         <p class="notice-title">Single-Owner Personal Scope</p>
         <p>
-          Wei Alexander Xin (the owner) built and uses both utilities exclusively for the owner's
-          own Google account. Neither offers public sign-up or collects data from website visitors.
+          Wei Alexander Xin (the owner) built and uses both utilities solely with the owner's own
+          Google account. Neither offers public sign-up or collects data from website visitors.
           This static site uses no analytics, cookies, or third-party trackers.
         </p>
         <p>
-          Both utilities communicate directly with Google APIs on the owner's workstation. Email
-          metadata and digest summaries are sent externally only if the owner explicitly configures
-          a private HTTPS notification webhook (such as a private personal Discord channel) to
-          deliver personal alerts solely to the account owner.
+          Both utilities run on the owner's workstation and talk directly to Google APIs. Message
+          sender, subject, excerpts of message bodies, and attached HTML digests go to a non-Google
+          service only if the owner configures a private HTTPS notification webhook (such as a
+          private personal Discord channel) to send digest alerts to the owner alone.
         </p>
       </div>
 
       <section aria-labelledby="s1-accessed">
         <h2 id="s1-accessed">1. Google User Data Accessed</h2>
         <p>
-          Each app accesses only the data it needs to operate, and only after the owner authorizes
-          it through Google OAuth 2.0.
+          Each app accesses only the data it needs, and only after the owner authorizes it through
+          Google OAuth 2.0.
         </p>
         <ul>
           <li>
             <strong>Personal Gmail Automation (Gmail API):</strong> Reads message headers, message
-            bodies, labels, and filter rules in the owner's Gmail mailbox to classify messages, and
-            applies labels, filters, and archives messages in that mailbox.
+            bodies, labels, and filter rules in the owner's Gmail mailbox to classify messages.
+            Applies labels and filters, and archives messages in that mailbox.
           </li>
           <li>
             <strong>Sinan Tianji (Huger Backup) (Google Drive API):</strong> Creates, reads,
-            updates, and verifies encrypted backup files, folders, and file metadata inside a
-            dedicated backup folder in the owner's Google Drive.
+            updates, and verifies encrypted backup files, folders, and file metadata in a dedicated
+            backup folder in the owner's Google Drive.
           </li>
         </ul>
       </section>
@@ -279,26 +279,25 @@
         <ul>
           <li>
             <strong>Personal Gmail Automation</strong> uses Gmail data only to triage inbox
-            notifications, to label, filter, and archive messages according to the owner's
-            settings, and, when configured by the owner, to deliver personal digest summaries and
-            alerts (including message sender, subject, and brief summaries) over HTTPS to an
-            owner-configured private notification webhook (such as a private personal Discord
-            channel).
+            notifications; to label, filter, and archive messages according to the owner's
+            settings; and, when the owner configures it, to send personal digest alerts over HTTPS
+            to a private notification webhook (such as a private personal Discord channel). These
+            alerts include message sender, subject, excerpts of message bodies, and an attached
+            HTML digest.
           </li>
           <li>
-            <strong>Sinan Tianji (Huger Backup)</strong> uses Google Drive access only to
-            synchronize and verify backups of selected local folders. The app encrypts files before
-            upload.
+            <strong>Sinan Tianji (Huger Backup)</strong> uses Google Drive access only to copy and
+            verify backups of selected local folders (without propagating deletions). Files are
+            encrypted before upload.
           </li>
           <li>
-            Both apps communicate directly with Google APIs to operate within the owner's own Google
-            account. Except for owner-configured private digest notifications delivered solely to
-            the account owner, neither app transfers or discloses Google user data to any other
-            third-party service. Neither app sells or rents Google user data or shares it with
-            other users, advertisers, or data brokers.
+            Both apps work within the owner's own Google account. Apart from the private digest
+            alerts that the owner configures and alone receives, neither app transfers or discloses
+            Google user data to any other third-party service. Neither app sells or rents Google
+            user data, or shares it with other users, advertisers, or data brokers.
           </li>
           <li>
-            Google user data is never used to serve advertisements or to train or improve artificial
+            Google user data is never used to serve ads or to train or improve artificial
             intelligence or machine learning models.
           </li>
         </ul>
@@ -312,8 +311,8 @@
           including the Limited Use requirements.
         </p>
         <p>
-          Both <strong>Personal Gmail Automation</strong> and
-          <strong>Sinan Tianji (Huger Backup)</strong> follow this commitment along with the
+          This commitment applies to both <strong>Personal Gmail Automation</strong> and
+          <strong>Sinan Tianji (Huger Backup)</strong>, as do the
           <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>.
         </p>
       </section>
@@ -323,37 +322,37 @@
         <h3>Storage and Security</h3>
         <ul>
           <li>
-            <strong>Local execution:</strong> Both apps run on the owner's local personal
-            workstation. No external application server or third-party cloud database is operated
-            to store Google user data; only owner-configured personal digest alerts are sent over
-            HTTPS to the owner's chosen private notification destination (such as a private Discord
-            channel).
+            <strong>Local execution:</strong> Both apps run on the owner's personal workstation.
+            The owner operates no external application server or cloud database to store Google
+            user data. If the owner configures digest alerts, they are sent over HTTPS to the
+            chosen private destination (such as a private Discord channel), including message
+            sender, subject, excerpts of message bodies, and an attached HTML digest.
           </li>
           <li>
             <strong>Credential protection:</strong> OAuth 2.0 client credentials and refresh tokens
-            are stored locally on the workstation with owner-only file permissions, outside any code
+            are stored on the workstation with owner-only file permissions, outside any code
             repository.
           </li>
           <li>
-            <strong>Backup encryption:</strong> Sinan Tianji (Huger Backup) uses
-            <code>rclone&nbsp;crypt</code> to encrypt files locally before uploading them to Google
-            Drive.
+            <strong>Backup encryption:</strong> Sinan Tianji (Huger Backup) encrypts files locally
+            with <code>rclone&nbsp;crypt</code> before uploading them to Google Drive.
           </li>
         </ul>
         <h3>Retention</h3>
         <ul>
           <li>
-            <strong>OAuth credentials and tokens:</strong> Stay on the workstation until the owner
+            <strong>OAuth credentials and tokens:</strong> Kept on the workstation until the owner
             revokes access or deletes the local files.
           </li>
           <li>
-            <strong>Triage logs and metadata:</strong> Stay on the workstation only as long as
-            needed for operation. The owner can delete them at any time.
+            <strong>Triage logs and metadata:</strong> Kept on the workstation only as long as
+            operation requires. The owner can delete them at any time.
           </li>
           <li>
-            <strong>Personal digest notifications:</strong> Any digest summaries or alerts sent to
-            an owner-configured private webhook (such as a private Discord channel) remain in that
-            channel under that service's retention settings until the owner deletes them.
+            <strong>Personal digest notifications:</strong> Digest alerts, including message
+            sender, subject, excerpts of message bodies, and attached HTML digests, remain in the
+            private webhook channel (such as a private Discord channel) under that service's
+            retention settings until the owner deletes them.
           </li>
           <li>
             <strong>Gmail messages:</strong> Remain in the owner's Gmail account until the owner
@@ -370,12 +369,12 @@
         <h2 id="s5-revoke">5. Revoking Access and Deleting Data</h2>
         <ul>
           <li>
-            <strong>Revoke access:</strong> The owner can revoke either app's access through the
-            Google Account permissions page at
+            <strong>Revoke access:</strong> The owner can revoke either app's access on the Google
+            Account permissions page at
             <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.
-            Revocation withdraws the app's authorization, invalidates its OAuth refresh tokens, and
-            stops future API access once it takes effect. It does not erase existing Gmail messages
-            or Google Drive backups.
+            This withdraws the app's authorization, invalidates its OAuth refresh tokens, and stops
+            future API access once it takes effect. Existing Gmail messages and Google Drive backups
+            are not erased.
           </li>
           <li>
             <strong>Delete local data:</strong> The owner can delete credential files, tokens,
@@ -386,9 +385,9 @@
             Gmail and encrypted backup files directly in Google Drive.
           </li>
           <li>
-            <strong>Delete notification history:</strong> The owner can delete any digest messages
-            or attachments posted to an owner-configured private webhook channel directly inside
-            that channel.
+            <strong>Delete notification history:</strong> The owner can delete digest messages,
+            excerpts of message bodies, and attached HTML digests directly in the private webhook
+            channel where they were posted.
           </li>
         </ul>
       </section>

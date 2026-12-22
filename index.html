@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="_v4vb79R9dZj4DYsikp07YHXlZosN1i6wEZtgyTbhco" />
-  <meta name="description" content="Personal homepage of Wei Alexander Xin, AI/ML engineer and researcher (MS in Computer Science, Columbia University). Also home to two personal utilities, Personal Gmail Automation and Sinan Tianji (Huger Backup).">
+  <meta name="description" content="Wei Alexander Xin, AI/ML engineer and researcher with an MS in Computer Science from Columbia University. Also home to Personal Gmail Automation and Sinan Tianji (Huger Backup), two personal utilities.">
   <title>Wei Alexander Xin - AI/ML Engineer and Researcher</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%2338bdf8'%3EWX%3C/text%3E%3C/svg%3E">
   <style>
@@ -342,7 +342,7 @@
           I work on LLM evaluation, tool-using agents, mechanistic interpretability, and AI safety.
         </p>
         <p class="bio-secondary">
-          Before returning to computer science, I spent over a decade in fintech, analytics, and consulting.
+          Before coming back to computer science, I spent over a decade in fintech, analytics, and consulting.
         </p>
 
         <nav class="primary-nav" aria-label="Primary links">
@@ -390,13 +390,13 @@
               </div>
             </div>
             <p>
-              An industrial LLM agent benchmark extending IBM's
-              <a href="https://github.com/ibm-foundation/AssetOpsBench">AssetOpsBench</a> to smart-grid
-              transformer maintenance across direct and MCP tool interfaces. I submitted pull
-              requests to AssetOpsBench, including
-              <a href="https://github.com/ibm-foundation/AssetOpsBench/pull/287">#287</a>,
-              <a href="https://github.com/ibm-foundation/AssetOpsBench/pull/292">#292</a>, and
-              <a href="https://github.com/ibm-foundation/AssetOpsBench/pull/739">#739</a>.
+              A benchmark for industrial LLM agents that extends IBM's
+              <a href="https://github.com/ibm-foundation/AssetOpsBench">AssetOpsBench</a> to
+              smart-grid transformer maintenance, with both direct and MCP tool interfaces. I've
+              submitted pull requests
+              <a href="https://github.com/ibm-foundation/AssetOpsBench/pull/287">#287</a> and
+              <a href="https://github.com/ibm-foundation/AssetOpsBench/pull/292">#292</a> to
+              AssetOpsBench.
             </p>
           </article>
 
@@ -426,32 +426,31 @@
             <p>
               In my critique of Soligo et al.'s <em>Gemma Needs Help</em>, I argue that their
               logit-lens evidence can't distinguish removing a distress-like state from suppressing
-              its expression. I outline probes and interventions that could tell the two apart.
+              its expression. I outline probes and interventions that could.
             </p>
           </article>
         </div>
       </section>
 
       <section id="oauth" class="oauth-section" aria-labelledby="oauth-heading">
-        <h2 id="oauth-heading">Personal Automation Utilities and Google OAuth Documentation</h2>
+        <h2 id="oauth-heading">Personal Utilities and Google OAuth Documentation</h2>
         <p class="section-intro">
-          I maintain two personal utilities that connect to my own Google account through Google
-          OAuth. Both run locally on my workstation, and I'm their only user.
+          I maintain two personal utilities that use Google OAuth to access my own Google account.
+          Both run on my workstation, and I'm their only user.
         </p>
 
         <article class="card" aria-labelledby="gmail-app">
           <h3 id="gmail-app">Personal Gmail Automation</h3>
           <p>
-            <strong>Personal Gmail Automation</strong> is a private local utility that uses the
-            Gmail API to triage inbox notifications and archive routine automated receipts in my
-            own Gmail mailbox. It reads message headers, message bodies, labels, and filter rules,
-            and applies labels, filters, and archives messages there. When configured by me, it can
-            also send personal digest alerts and summaries (including sender and subject metadata)
-            over HTTPS to a private personal notification webhook, such as a private Discord
-            channel I control.
+            <strong>Personal Gmail Automation</strong> uses the Gmail API to triage my inbox
+            notifications and archive routine automated receipts. It reads message headers, message
+            bodies, labels, and filter rules, applies labels and filters, and archives messages. If
+            I configure it to, it also sends me digest alerts over HTTPS through a private
+            notification webhook, such as a private Discord channel I control. These alerts include
+            message sender, subject, excerpts of message bodies, and an attached HTML digest.
           </p>
           <p>
-            OAuth 2.0 credentials stay on my workstation, with no external application server or
+            OAuth 2.0 credentials stay on my workstation. There's no external application server or
             multi-user backend.
           </p>
         </article>
@@ -459,14 +458,14 @@
         <article class="card" aria-labelledby="backup-app">
           <h3 id="backup-app">Sinan Tianji (Huger Backup)</h3>
           <p>
-            <strong>Sinan Tianji (Huger Backup)</strong> uses <code>rclone</code> and the Google
-            Drive API to back up selected local folders. It creates, reads, updates, and verifies
-            encrypted backup files, folders, and file metadata inside a dedicated backup folder in
-            my Google Drive.
+            <strong>Sinan Tianji (Huger Backup)</strong> backs up selected local folders with
+            <code>rclone</code> and the Google Drive API. It creates, reads, updates, and verifies
+            encrypted backup files, folders, and file metadata in a dedicated backup folder in my
+            Google Drive.
           </p>
           <p>
-            Client-side encryption with <code>rclone&nbsp;crypt</code> runs on my workstation before
-            upload, and credentials stay local.
+            <code>rclone&nbsp;crypt</code> encrypts files on my workstation before upload, and
+            credentials stay local.
           </p>
         </article>
 
@@ -480,17 +479,17 @@
             including the Limited Use requirements.
           </p>
           <p>
-            Both apps run locally on my workstation and communicate directly with Google APIs for
-            my own Google account. Email metadata and digest summaries leave the workstation only
-            when I explicitly configure a private HTTPS notification webhook (such as a private
-            personal Discord channel) to deliver personal digest alerts solely to me. Neither app
-            shares data with other users, sells or rents Google user data, or uses it to serve ads
-            or to train or improve AI or machine learning models.
+            Both apps run on my workstation and talk directly to Google APIs for my own Google
+            account. Message sender, subject, excerpts of message bodies, and attached HTML digests
+            go to a non-Google service only if I configure a private HTTPS notification webhook
+            (such as a private personal Discord channel) to send digest alerts to me alone. Neither
+            app shares Google user data with other users, sells or rents it, or uses it to serve
+            ads or to train or improve AI or machine learning models.
           </p>
           <p class="policy-cta">
-            Read the <strong><a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a></strong>
-            for details on what data each app accesses, where it's stored, how long it's kept, and
-            how to revoke access or delete data.
+            The <strong><a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a></strong>
+            covers what each app accesses, where data is stored, how long it's kept, and how to
+            revoke access or delete it.
           </p>
         </article>
       </section>
