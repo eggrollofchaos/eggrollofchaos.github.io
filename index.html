@@ -5,442 +5,441 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="_v4vb79R9dZj4DYsikp07YHXlZosN1i6wEZtgyTbhco" />
   <meta name="description" content="Wei Alexander Xin, AI/ML engineer and researcher with an MS in Computer Science from Columbia University. Also home to Personal Gmail Automation and Sinan Tianji (Huger Backup), two personal utilities.">
+  <meta name="color-scheme" content="light dark">
   <title>Wei Alexander Xin - AI/ML Engineer and Researcher</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%2338bdf8'%3EWX%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cstyle%3Epath%7Bstroke:%23005C48%7D@media%20(prefers-color-scheme:dark)%7Bpath%7Bstroke:%238EDAC1%7D%7D%3C/style%3E%3Cpath%20d='M2%208L5.5%2024L10%2012L14.5%2024L18%208M21%208L30%2024M30%208L21%2024'%20fill='none'%20stroke='%23005C48'%20stroke-width='2.75'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #172337;
-      --surface-strong: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --body: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --accent-border: rgba(56, 189, 248, 0.35);
+      color-scheme: light dark;
+
+      --paper: #FAFCFB;
+      --ink: #17241E;
+      --ink-quiet: #4E6158;
+      --accent: #005C48;
+      --underline: #5F8E80;
+      --rule: #CBD6D1;
+      --mark: #C0E8D8;
+
+      --serif: Charter, "Iowan Old Style", "Bitstream Charter", "Sitka Text", Cambria, "Liberation Serif", "Noto Serif", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Corbel, "Segoe UI", system-ui, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+      --size-name: clamp(2rem, 1.5rem + 2.2vw, 2.75rem);
+      --size-section: 1.375rem;
+      --size-title: 1.25rem;
+      --size-body: 1.0625rem;
+      --size-small: 0.9375rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101715;
+        --ink: #E5EEE9;
+        --ink-quiet: #ADC0B6;
+        --accent: #8EDAC1;
+        --underline: #4B8573;
+        --rule: #2E3D37;
+        --mark: #214F42;
+      }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
+    html {
+      background: var(--paper);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: var(--size-body);
+      line-height: 1.58;
     }
 
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0.75rem;
-      z-index: 100;
-      background: var(--surface-strong);
-      color: var(--text);
-      padding: 0.5rem 0.9rem;
-      border: 2px solid var(--accent);
-      border-radius: 6px;
-      font-weight: 600;
-      text-decoration: none;
+    ::selection {
+      background: var(--mark);
+      color: var(--ink);
     }
 
-    .skip-link:focus {
-      left: 1rem;
-    }
+    h1, h2, h3, p, ul { margin: 0; }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding-left: 1.25rem;
-      padding-right: 1.25rem;
-      min-width: 0;
-    }
-
-    header.site-header {
-      padding-top: 2.75rem;
-      padding-bottom: 1.75rem;
-    }
-
-    .header-inner {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.75rem;
-    }
-
-    .identity {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.5rem 0.85rem;
-      margin-bottom: 0.85rem;
+    h1, h2, h3 {
+      line-height: 1.25;
+      text-wrap: balance;
     }
 
     h1 {
-      font-size: clamp(1.75rem, 5vw, 2.25rem);
-      line-height: 1.2;
+      font-size: var(--size-name);
+      font-weight: 700;
+      line-height: 1.12;
       letter-spacing: -0.015em;
-      margin: 0;
-      color: var(--text);
     }
 
-    .handle {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9rem;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.12rem 0.5rem;
+    p {
+      max-width: 61ch;
+      text-wrap: pretty;
     }
 
-    .bio {
-      max-width: 65ch;
-      margin: 0 0 0.75rem;
-      font-size: 1.04rem;
-      color: #e2e8f0;
-    }
+    p + p { margin-top: 0.85rem; }
 
-    .bio-secondary {
-      max-width: 65ch;
-      margin: 0 0 1.35rem;
-      font-size: 0.98rem;
-      color: var(--body);
-    }
-
-    nav.primary-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      font-size: 0.94rem;
-    }
-
-    .nav-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.35rem 0.85rem;
-    }
-
-    .nav-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      min-width: 9.5rem;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.3rem 0.95rem;
-      min-width: 0;
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      overflow-wrap: anywhere;
     }
 
     a {
       color: var(--accent);
-      text-decoration: underline;
-      text-decoration-color: rgba(56, 189, 248, 0.5);
+      text-decoration-line: underline;
+      text-decoration-color: var(--underline);
       text-decoration-thickness: 1px;
-      text-underline-offset: 0.18em;
-      overflow-wrap: anywhere;
+      text-underline-offset: 0.19em;
+      text-decoration-skip-ink: auto;
     }
 
     a:hover {
-      color: var(--accent-hover);
-      text-decoration-color: var(--accent-hover);
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
     }
 
     a:focus-visible {
-      outline: 2px solid var(--accent-hover);
+      outline: 2px solid var(--accent);
       outline-offset: 3px;
-      border-radius: 3px;
     }
 
-    .pill-link {
-      display: inline-block;
-      padding: 0.14rem 0.55rem;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      font-weight: 600;
-      text-decoration: underline;
-      text-decoration-color: rgba(56, 189, 248, 0.55);
+    a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+    main:focus { outline: none; }
+
+    .skip-link {
+      position: absolute;
+      top: 0.75rem;
+      left: -9999px;
+      z-index: 1;
+      padding: 0.4rem 0.75rem;
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: var(--size-small);
     }
 
-    .pill-link:hover {
-      background: rgba(56, 189, 248, 0.2);
+    .skip-link:focus { left: 1rem; }
+
+    .wrap {
+      max-width: 55rem;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
     }
 
-    main {
-      padding-top: 0.5rem;
-      padding-bottom: 2.5rem;
+    .rail {
+      color: var(--ink-quiet);
+      font-family: var(--sans);
+      font-size: var(--size-small);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
     }
 
-    section {
-      margin-bottom: 2.75rem;
-    }
+    /* Masthead */
 
-    section:last-child {
-      margin-bottom: 0;
-    }
+    .masthead { padding-top: 2.75rem; }
 
-    h2 {
-      font-size: 1.32rem;
-      line-height: 1.3;
-      margin: 0 0 1.1rem;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
+    .handle { margin-top: 0.4rem; }
 
-    h3 {
-      font-size: 1.08rem;
-      line-height: 1.35;
-      margin: 0 0 0.4rem;
-      color: var(--text);
-    }
+    .intro { margin-top: 1.35rem; }
 
-    p {
-      margin: 0 0 0.85rem;
-      color: var(--body);
-      overflow-wrap: anywhere;
-    }
+    .primary-nav { margin-top: 1.75rem; }
 
-    p:last-child {
-      margin-bottom: 0;
-    }
+    .primary-nav .row + .row { margin-top: 0.9rem; }
 
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-      color: #e2e8f0;
-      background: rgba(148, 163, 184, 0.14);
-      padding: 0.08rem 0.34rem;
-      border-radius: 4px;
-      overflow-wrap: anywhere;
-    }
-
-    .work-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .work-item {
-      padding: 1.15rem 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .work-item:first-child {
-      padding-top: 0.2rem;
-      border-top: none;
-    }
-
-    .work-header {
+    .links {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.25rem 1rem;
-      margin-bottom: 0.45rem;
+      gap: 0.1rem 1.35rem;
+      padding: 0;
+      list-style: none;
+      font-family: var(--sans);
+      font-size: var(--size-small);
+      line-height: 1.5;
     }
 
-    .work-header h3 {
-      margin: 0;
+    .links a {
+      display: inline-block;
+      padding-block: 0.15rem;
+    }
+
+    /* Research */
+
+    .research { margin-top: 3.75rem; }
+
+    .group-heading {
+      font-size: var(--size-section);
+      font-weight: 700;
+      letter-spacing: -0.006em;
+    }
+
+    .work { margin-top: 2.25rem; }
+
+    .group-heading + .work { margin-top: 1.5rem; }
+
+    .work h3 {
+      font-size: var(--size-title);
+      font-weight: 700;
+      letter-spacing: -0.004em;
+    }
+
+    .work h3 a {
+      color: var(--accent);
+      text-decoration-color: currentColor;
     }
 
     .work-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.3rem 0.75rem;
-      font-size: 0.9rem;
-      color: var(--muted);
+      gap: 0.1rem 1.35rem;
+      margin-top: 0.3rem;
     }
 
-    .venue {
-      font-style: italic;
-      color: var(--muted);
+    .work > p { margin-top: 0.35rem; }
+
+    /* Utilities and OAuth documentation */
+
+    .utilities {
+      margin-top: 5.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: var(--size-small);
+      line-height: 1.58;
+      color: var(--ink-quiet);
+      scroll-margin-top: 1rem;
     }
 
-    .oauth-section {
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
+    .utilities .group-heading {
+      font-family: var(--serif);
+      font-size: var(--size-title);
+      color: var(--ink);
     }
 
-    .section-intro {
-      max-width: 65ch;
-      margin-bottom: 1.25rem;
+    .section-intro { margin-top: 0.65rem; }
+
+    .record { margin-top: 2.25rem; }
+
+    .record h3 {
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: var(--size-body);
+      font-weight: 600;
+      line-height: 1.4;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.35rem;
-      margin-bottom: 1rem;
+    .record strong { font-weight: inherit; }
+
+    .record strong a {
+      font-weight: 600;
+      color: var(--accent);
     }
 
-    .card:last-child {
-      margin-bottom: 0;
+    /* Footer */
+
+    .site-footer {
+      padding-top: 4.5rem;
+      padding-bottom: 3.5rem;
     }
 
-    .card-policy {
-      background: var(--surface-strong);
-      border-left: 3px solid var(--accent);
-    }
+    .site-footer .links { color: var(--ink-quiet); }
 
-    .policy-cta {
-      margin-top: 0.9rem;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--border);
-    }
+    .site-footer .links li { padding-block: 0.15rem; }
 
-    footer.site-footer {
-      padding-bottom: 3rem;
-    }
+    .site-footer .links a { padding-block: 0; }
 
-    .footer-inner {
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    /* Margin rail. Scoped to screen; em breakpoint follows enlarged text as well as width. */
 
-    .footer-inner p {
-      color: var(--muted);
-    }
+    @media screen and (min-width: 52em) {
+      .wrap { padding-inline: 1.5rem; }
 
-    @media (max-width: 540px) {
-      header.site-header {
-        padding-top: 2rem;
+      .row {
+        display: grid;
+        grid-template-columns: 12rem minmax(0, 1fr);
+        column-gap: 3rem;
+        align-items: baseline;
       }
 
-      .nav-label {
-        min-width: 100%;
+      .row > * { grid-column: 2; }
+
+      .row > .rail {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        margin-top: 0;
+        text-align: end;
       }
 
-      .card {
-        padding: 1.1rem 1.1rem;
+      .masthead { padding-top: 5rem; }
+
+      .primary-nav .row + .row { margin-top: 0.2rem; }
+
+      .research { margin-top: 4.5rem; }
+
+      .work-meta {
+        flex-direction: column;
+        align-items: flex-end;
       }
+
+      .record h3 {
+        margin-bottom: 0;
+        font-size: var(--size-small);
+      }
+    }
+
+    @media print {
+      :root {
+        color-scheme: light;
+        --paper: #ffffff;
+        --ink: #000000;
+        --ink-quiet: #000000;
+        --accent: #000000;
+        --underline: #777777;
+        --rule: #000000;
+        --size-name: 22pt;
+        --size-section: 14pt;
+        --size-title: 12.5pt;
+        --size-body: 10.5pt;
+        --size-small: 9.5pt;
+      }
+
+      @page { margin: 2cm; }
+
+      .skip-link, nav { display: none; }
+
+      .wrap { max-width: none; padding-inline: 0; }
+
+      .masthead { padding-top: 0; }
+
+      .research { margin-top: 2rem; }
+
+      .utilities { margin-top: 2.5rem; padding-top: 1.5rem; }
+
+      .site-footer { padding-top: 2rem; padding-bottom: 0; }
+
+      h2, h3 { break-after: avoid; }
+
+      .work, .record { break-inside: avoid; }
+
+      p { orphans: 3; widows: 3; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="container">
-      <div class="header-inner">
-        <div class="identity">
-          <h1>Wei Alexander Xin</h1>
-          <span class="handle">eggrollofchaos</span>
-        </div>
-        <p class="bio">
+  <header class="wrap masthead">
+    <div class="row">
+      <h1>Wei Alexander Xin</h1>
+      <p class="rail handle">eggrollofchaos</p>
+      <div class="intro">
+        <p>
           I'm an AI/ML engineer and researcher with an MS in Computer Science from Columbia University.
           I work on LLM evaluation, tool-using agents, mechanistic interpretability, and AI safety.
         </p>
-        <p class="bio-secondary">
+        <p>
           Before coming back to computer science, I spent over a decade in fintech, analytics, and consulting.
         </p>
-
-        <nav class="primary-nav" aria-label="Primary links">
-          <div class="nav-row">
-            <span class="nav-label">Research</span>
-            <div class="nav-links">
-              <a href="https://arxiv.org/a/xin_w_1">arXiv</a>
-              <a href="https://scholar.google.com/citations?user=MMR7k3YAAAAJ">Google Scholar</a>
-              <a href="https://orcid.org/0009-0000-8393-8894">ORCID</a>
-              <a href="https://github.com/eggrollofchaos">GitHub</a>
-            </div>
-          </div>
-          <div class="nav-row">
-            <span class="nav-label">Writing &amp; Profiles</span>
-            <div class="nav-links">
-              <a href="https://www.linkedin.com/in/waximus/">LinkedIn</a>
-              <a href="https://ironheartinsensate.medium.com/">Medium</a>
-              <a href="https://www.lesswrong.com/users/wei-alexander-xin-alex">LessWrong</a>
-            </div>
-          </div>
-          <div class="nav-row">
-            <span class="nav-label">Site</span>
-            <div class="nav-links">
-              <a href="#oauth">OAuth Documentation</a>
-              <a class="pill-link" href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a>
-            </div>
-          </div>
-        </nav>
       </div>
     </div>
+
+    <nav class="primary-nav" aria-label="Primary links">
+      <div class="row">
+        <span class="rail" id="nav-research">Research</span>
+        <ul class="links" role="list" aria-labelledby="nav-research">
+          <li><a href="https://arxiv.org/a/xin_w_1">arXiv</a></li>
+          <li><a href="https://scholar.google.com/citations?user=MMR7k3YAAAAJ">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0000-8393-8894">ORCID</a></li>
+          <li><a href="https://github.com/eggrollofchaos">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="row">
+        <span class="rail" id="nav-writing">Writing &amp; Profiles</span>
+        <ul class="links" role="list" aria-labelledby="nav-writing">
+          <li><a href="https://www.linkedin.com/in/waximus/">LinkedIn</a></li>
+          <li><a href="https://ironheartinsensate.medium.com/">Medium</a></li>
+          <li><a href="https://www.lesswrong.com/users/wei-alexander-xin-alex">LessWrong</a></li>
+        </ul>
+      </div>
+      <div class="row">
+        <span class="rail" id="nav-site">Site</span>
+        <ul class="links" role="list" aria-labelledby="nav-site">
+          <li><a href="#oauth">OAuth Documentation</a></li>
+          <li><a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </nav>
   </header>
 
-  <main id="main-content">
-    <div class="container">
-      <section aria-labelledby="research-heading">
-        <h2 id="research-heading">Selected Research and Writing</h2>
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="research" aria-labelledby="research-heading">
+      <div class="row">
+        <h2 id="research-heading" class="group-heading">Selected Research and Writing</h2>
+      </div>
 
-        <div class="work-list">
-          <article class="work-item">
-            <div class="work-header">
-              <h3>SmartGridBench</h3>
-              <div class="work-meta">
-                <a href="https://arxiv.org/abs/2612.00963">arXiv:2612.00963</a>
-                <a href="https://github.com/eggrollofchaos/hpml-assetopsbench-smart-grid-mcp">Code</a>
-              </div>
-            </div>
-            <p>
-              A benchmark for industrial LLM agents that extends IBM's
-              <a href="https://github.com/ibm-foundation/AssetOpsBench">AssetOpsBench</a> to
-              smart-grid transformer maintenance, with both direct and MCP tool interfaces. I've
-              submitted pull requests
-              <a href="https://github.com/ibm-foundation/AssetOpsBench/pull/287">#287</a> and
-              <a href="https://github.com/ibm-foundation/AssetOpsBench/pull/292">#292</a> to
-              AssetOpsBench.
-            </p>
-          </article>
-
-          <article class="work-item">
-            <div class="work-header">
-              <h3>The Slippery Slope</h3>
-              <div class="work-meta">
-                <a href="https://arxiv.org/abs/2612.00967">arXiv:2612.00967</a>
-                <a href="https://github.com/eggrollofchaos/The_Slippery_Slope">Code</a>
-              </div>
-            </div>
-            <p>
-              A dose-controlled study of reward gaming in Gemma 2 2B IT and how well linear probes
-              can detect it.
-            </p>
-          </article>
-
-          <article class="work-item">
-            <div class="work-header">
-              <h3>
-                <a href="https://pub.towardsai.net/what-if-your-ai-is-just-pretending-to-be-okay-2b484f3247d1?sk=122466c061963ca95cbe595fe755113d">What If Your AI Is Just Pretending to Be Okay?</a>
-              </h3>
-              <div class="work-meta">
-                <span class="venue">Towards AI</span>
-              </div>
-            </div>
-            <p>
-              In my critique of Soligo et al.'s <em>Gemma Needs Help</em>, I argue that their
-              logit-lens evidence can't distinguish removing a distress-like state from suppressing
-              its expression. I outline probes and interventions that could.
-            </p>
-          </article>
+      <article class="work row">
+        <h3>SmartGridBench</h3>
+        <div class="rail work-meta">
+          <a href="https://arxiv.org/abs/2612.00963">arXiv:2612.00963</a>
+          <a href="https://github.com/eggrollofchaos/hpml-assetopsbench-smart-grid-mcp" aria-label="Code for SmartGridBench">Code</a>
         </div>
-      </section>
+        <p>
+          A benchmark for industrial LLM agents that extends IBM's
+          <a href="https://github.com/ibm-foundation/AssetOpsBench">AssetOpsBench</a> to
+          smart-grid transformer maintenance, with both direct and MCP tool interfaces. I've
+          submitted pull requests
+          <a href="https://github.com/ibm-foundation/AssetOpsBench/pull/287">#287</a> and
+          <a href="https://github.com/ibm-foundation/AssetOpsBench/pull/292">#292</a> to
+          AssetOpsBench.
+        </p>
+      </article>
 
-      <section id="oauth" class="oauth-section" aria-labelledby="oauth-heading">
-        <h2 id="oauth-heading">Personal Utilities and Google OAuth Documentation</h2>
+      <article class="work row">
+        <h3>The Slippery Slope</h3>
+        <div class="rail work-meta">
+          <a href="https://arxiv.org/abs/2612.00967">arXiv:2612.00967</a>
+          <a href="https://github.com/eggrollofchaos/The_Slippery_Slope" aria-label="Code for The Slippery Slope">Code</a>
+        </div>
+        <p>
+          A dose-controlled study of reward gaming in Gemma 2 2B IT and how well linear probes
+          can detect it.
+        </p>
+      </article>
+
+      <article class="work row">
+        <h3>
+          <a href="https://pub.towardsai.net/what-if-your-ai-is-just-pretending-to-be-okay-2b484f3247d1?sk=122466c061963ca95cbe595fe755113d">What If Your AI Is Just Pretending to Be Okay?</a>
+        </h3>
+        <div class="rail work-meta">
+          <span>Towards AI</span>
+        </div>
+        <p>
+          In my critique of Soligo et al.'s <em>Gemma Needs Help</em>, I argue that their
+          logit-lens evidence can't distinguish removing a distress-like state from suppressing
+          its expression. I outline probes and interventions that could.
+        </p>
+      </article>
+    </section>
+
+    <section id="oauth" class="utilities" aria-labelledby="oauth-heading">
+      <div class="row">
+        <h2 id="oauth-heading" class="group-heading">Personal Utilities and Google OAuth Documentation</h2>
         <p class="section-intro">
           I maintain two personal utilities that use Google OAuth to access my own Google account.
           Both run on my workstation, and I'm their only user.
         </p>
+      </div>
 
-        <article class="card" aria-labelledby="gmail-app">
-          <h3 id="gmail-app">Personal Gmail Automation</h3>
+      <article class="record row" aria-labelledby="gmail-app">
+        <h3 id="gmail-app" class="rail">Personal Gmail Automation</h3>
+        <div>
           <p>
             <strong>Personal Gmail Automation</strong> uses the Gmail API to triage my inbox
             notifications and archive routine automated receipts. It reads message headers, message
@@ -453,10 +452,12 @@
             OAuth 2.0 credentials stay on my workstation. There's no external application server or
             multi-user backend.
           </p>
-        </article>
+        </div>
+      </article>
 
-        <article class="card" aria-labelledby="backup-app">
-          <h3 id="backup-app">Sinan Tianji (Huger Backup)</h3>
+      <article class="record row" aria-labelledby="backup-app">
+        <h3 id="backup-app" class="rail">Sinan Tianji (Huger Backup)</h3>
+        <div>
           <p>
             <strong>Sinan Tianji (Huger Backup)</strong> backs up selected local folders with
             <code>rclone</code> and the Google Drive API. It creates, reads, updates, and verifies
@@ -467,10 +468,12 @@
             <code>rclone&nbsp;crypt</code> encrypts files on my workstation before upload, and
             credentials stay local.
           </p>
-        </article>
+        </div>
+      </article>
 
-        <article class="card card-policy" aria-labelledby="privacy-summary">
-          <h3 id="privacy-summary">Privacy and Google API Services User Data Policy</h3>
+      <article class="record row" aria-labelledby="privacy-summary">
+        <h3 id="privacy-summary" class="rail">Privacy and Google API Services User Data Policy</h3>
+        <div>
           <p>
             <strong>Personal Gmail Automation</strong> and
             <strong>Sinan Tianji (Huger Backup)</strong> follow the
@@ -486,25 +489,23 @@
             app shares Google user data with other users, sells or rents it, or uses it to serve
             ads or to train or improve AI or machine learning models.
           </p>
-          <p class="policy-cta">
+          <p>
             The <strong><a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a></strong>
             covers what each app accesses, where data is stored, how long it's kept, and how to
             revoke access or delete it.
           </p>
-        </article>
-      </section>
-    </div>
+        </div>
+      </article>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <p>
-          Maintained by Wei Alexander Xin &middot;
-          <a href="mailto:wei.alex.xin@gmail.com">wei.alex.xin@gmail.com</a> &middot;
-          <a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a>
-        </p>
-      </div>
+  <footer class="wrap site-footer">
+    <div class="row">
+      <ul class="links" role="list">
+        <li>Maintained by Wei Alexander Xin</li>
+        <li><a href="mailto:wei.alex.xin@gmail.com">wei.alex.xin@gmail.com</a></li>
+        <li><a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a></li>
+      </ul>
     </div>
   </footer>
 </body>
