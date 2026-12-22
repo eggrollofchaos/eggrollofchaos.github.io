@@ -3,151 +3,417 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Personal Gmail Automation &amp; Sinan Tianji / Huger Backup</title>
+  <meta name="description" content="Privacy Policy for Personal Gmail Automation and Sinan Tianji (Huger Backup), two personal, single-user utilities maintained by Wei Alexander Xin.">
+  <title>Privacy Policy - Personal Gmail Automation and Sinan Tianji (Huger Backup)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%2338bdf8'%3EWX%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #0f172a;
-      --surface: #1e293b;
+      --surface: #172337;
+      --surface-strong: #1e293b;
       --border: #334155;
       --text: #f1f5f9;
+      --body: #cbd5e1;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
     }
-    * { box-sizing: border-box; }
-    html, body { max-width: 100%; overflow-x: hidden; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
     }
-    main {
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 100;
+      background: var(--surface-strong);
+      color: var(--text);
+      padding: 0.5rem 0.9rem;
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+    }
+
+    .container {
       max-width: 780px;
       margin: 0 auto;
-      padding: 2.25rem 1.25rem 3.5rem;
-      overflow-wrap: break-word;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+      min-width: 0;
     }
-    header {
-      margin-bottom: 2rem;
+
+    header.site-header {
+      padding-top: 2.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .header-inner {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 1.25rem;
+      padding-bottom: 1.4rem;
     }
-    h1 { font-size: clamp(1.45rem, 5vw, 1.9rem); margin: 0 0 0.5rem; line-height: 1.25; }
-    h2 { font-size: 1.2rem; margin: 1.75rem 0 0.6rem; color: var(--text); }
-    p { margin: 0 0 0.9rem; color: #cbd5e1; }
-    ul { margin: 0.4rem 0 1rem; padding-left: 1.3rem; color: #cbd5e1; }
-    li { margin-bottom: 0.45rem; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .meta { color: var(--muted); font-size: 0.92rem; }
+
+    .back-nav {
+      margin: 0 0 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 5vw, 2.05rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.65rem;
+      color: var(--text);
+    }
+
+    .policy-meta {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .policy-meta strong {
+      color: #e2e8f0;
+    }
+
+    main {
+      padding-top: 0.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    section {
+      margin-top: 1.85rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      line-height: 1.35;
+      margin: 0 0 0.65rem;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1rem;
+      line-height: 1.35;
+      margin: 1rem 0 0.45rem;
+      color: #e2e8f0;
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+      color: var(--body);
+      overflow-wrap: anywhere;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0.45rem 0 0.95rem;
+      padding-left: 1.3rem;
+      color: var(--body);
+    }
+
+    li {
+      margin-bottom: 0.55rem;
+      overflow-wrap: anywhere;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      color: #e2e8f0;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 0.08rem 0.34rem;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(56, 189, 248, 0.5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
     .notice {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
+      padding: 1.1rem 1.25rem;
+      margin: 0.75rem 0 0.25rem;
     }
-    footer {
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
+
+    .notice-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .limited-use {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin: 0 0 0.85rem;
+      color: #e2e8f0;
+    }
+
+    footer.site-footer {
+      padding-bottom: 3rem;
+    }
+
+    .footer-inner {
       border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .footer-inner p {
+      color: var(--muted);
+    }
+
+    @media (max-width: 540px) {
+      header.site-header {
+        padding-top: 1.9rem;
+      }
+
+      .notice,
+      .limited-use {
+        padding: 0.95rem 1rem;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="meta"><a href="https://eggrollofchaos.github.io/">&larr; Back to Home</a></p>
-      <h1>Privacy Policy</h1>
-      <p class="meta">
-        Applies to: <strong>Personal Gmail Automation</strong> and <strong>Sinan Tianji (Huger Backup)</strong><br>
-        Effective date: December 21, 2026 &middot; Operator: Wei Alexander Xin
-      </p>
-    </header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <div class="notice">
-      <strong>Single-User Personal Scope:</strong> These applications are private, personal utilities
-      developed and used exclusively by their owner (Wei Alexander Xin) on their own Google account.
-      They do not offer public accounts, collect data from external visitors, or transmit Google
-      user data to any third-party service.
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <nav class="back-nav" aria-label="Breadcrumb">
+          <a href="https://eggrollofchaos.github.io/">&larr; Home</a>
+        </nav>
+        <h1>Privacy Policy</h1>
+        <p class="policy-meta">
+          Applies to: <strong>Personal Gmail Automation</strong> and
+          <strong>Sinan Tianji (Huger Backup)</strong><br>
+          Effective December 21, 2026 &middot; Operated by Wei Alexander Xin
+        </p>
+      </div>
     </div>
+  </header>
 
-    <h2>1. Google User Data Accessed</h2>
-    <p>
-      Depending on which utility is authorized through Google OAuth 2.0, the local scripts access
-      only the data necessary to perform the owner's configured personal workflow:
-    </p>
-    <ul>
-      <li>
-        <strong>Personal Gmail Automation (Gmail API):</strong> Reads message headers, labels,
-        filter rules, and message bodies solely as required to classify, label, filter, or archive
-        messages within the owner's own Gmail mailbox.
-      </li>
-      <li>
-        <strong>Sinan Tianji / Huger Backup (Google Drive API):</strong> Creates, reads, updates,
-        and verifies encrypted backup files and folders stored inside a dedicated backup directory
-        in the owner's own Google Drive.
-      </li>
-    </ul>
+  <main id="main-content">
+    <div class="container">
+      <div class="notice" role="region" aria-label="Single-owner personal scope">
+        <p class="notice-title">Single-Owner Personal Scope</p>
+        <p>
+          Wei Alexander Xin (the owner) built and uses both utilities exclusively for the owner's
+          own Google account. Neither offers public sign-up or collects data from website visitors.
+          This static site uses no analytics, cookies, or third-party trackers.
+        </p>
+        <p>
+          Both utilities communicate directly with Google APIs on the owner's workstation. Email
+          metadata and digest summaries are sent externally only if the owner explicitly configures
+          a private HTTPS notification webhook (such as a private personal Discord channel) to
+          deliver personal alerts solely to the account owner.
+        </p>
+      </div>
 
-    <h2>2. How Data Is Used</h2>
-    <ul>
-      <li><strong>Personal Gmail Automation</strong> uses Gmail data exclusively to execute local, owner-approved inbox filtering, labeling, and triage actions on the owner's mailbox.</li>
-      <li><strong>Sinan Tianji (Huger Backup)</strong> uses Google Drive access exclusively to synchronize and verify client-side encrypted personal backups from the owner's local storage.</li>
-      <li>Neither application sells, rents, transfers, or discloses Google user data to third parties, data brokers, or advertisers.</li>
-      <li>Google user data is never used for serving advertisements or for training generalized artificial intelligence or machine learning models.</li>
-    </ul>
+      <section aria-labelledby="s1-accessed">
+        <h2 id="s1-accessed">1. Google User Data Accessed</h2>
+        <p>
+          Each app accesses only the data it needs to operate, and only after the owner authorizes
+          it through Google OAuth 2.0.
+        </p>
+        <ul>
+          <li>
+            <strong>Personal Gmail Automation (Gmail API):</strong> Reads message headers, message
+            bodies, labels, and filter rules in the owner's Gmail mailbox to classify messages, and
+            applies labels, filters, and archives messages in that mailbox.
+          </li>
+          <li>
+            <strong>Sinan Tianji (Huger Backup) (Google Drive API):</strong> Creates, reads,
+            updates, and verifies encrypted backup files, folders, and file metadata inside a
+            dedicated backup folder in the owner's Google Drive.
+          </li>
+        </ul>
+      </section>
 
-    <h2 id="compliance">3. Google APIs Terms of Service, Limited Use &amp; Prohibited-Use Compliance</h2>
-    <p>
-      The use and transfer of information received from Google APIs by <strong>Personal Gmail Automation</strong>
-      and <strong>Sinan Tianji (Huger Backup)</strong> adheres strictly to the
-      <a href="https://developers.google.com/terms">Google APIs Terms of Service</a> and the
-      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
-      including the Limited Use requirements.
-    </p>
-    <p>
-      Neither application generates, edits, processes, or distributes images, video, sexually
-      explicit media, or AI-generated non-consensual intimate imagery (AI NCII). Any such use
-      of Google APIs or Google user data is strictly prohibited and technically absent from
-      these utilities, which operate solely on text email metadata/filters and encrypted personal
-      file backups.
-    </p>
+      <section aria-labelledby="s2-used">
+        <h2 id="s2-used">2. How Data Is Used</h2>
+        <ul>
+          <li>
+            <strong>Personal Gmail Automation</strong> uses Gmail data only to triage inbox
+            notifications, to label, filter, and archive messages according to the owner's
+            settings, and, when configured by the owner, to deliver personal digest summaries and
+            alerts (including message sender, subject, and brief summaries) over HTTPS to an
+            owner-configured private notification webhook (such as a private personal Discord
+            channel).
+          </li>
+          <li>
+            <strong>Sinan Tianji (Huger Backup)</strong> uses Google Drive access only to
+            synchronize and verify backups of selected local folders. The app encrypts files before
+            upload.
+          </li>
+          <li>
+            Both apps communicate directly with Google APIs to operate within the owner's own Google
+            account. Except for owner-configured private digest notifications delivered solely to
+            the account owner, neither app transfers or discloses Google user data to any other
+            third-party service. Neither app sells or rents Google user data or shares it with
+            other users, advertisers, or data brokers.
+          </li>
+          <li>
+            Google user data is never used to serve advertisements or to train or improve artificial
+            intelligence or machine learning models.
+          </li>
+        </ul>
+      </section>
 
-    <h2>4. Data Storage, Security, and Retention</h2>
-    <ul>
-      <li><strong>Local-only execution:</strong> All processing runs directly on the owner's local macOS workstation. No external application server or third-party cloud database stores Google user data.</li>
-      <li><strong>Credential protection:</strong> OAuth 2.0 client credentials and refresh tokens are stored locally with owner-only filesystem permissions (<code>0600</code>) outside version-controlled repositories.</li>
-      <li><strong>Client-side backup encryption:</strong> Files uploaded by Huger Backup to Google Drive are encrypted locally via <code>rclone crypt</code> prior to transfer.</li>
-      <li><strong>Retention:</strong> Gmail messages remain in Google Gmail; backup archives remain in the owner's Google Drive until modified or deleted by the owner. Transient local metadata or triage logs are retained only as long as needed for local operation and may be deleted by the owner at any time.</li>
-    </ul>
+      <section aria-labelledby="compliance">
+        <h2 id="compliance">3. Google API Services User Data Policy and Limited Use</h2>
+        <p class="limited-use">
+          Use and transfer to any other app of information received from Google APIs will adhere to
+          <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+          including the Limited Use requirements.
+        </p>
+        <p>
+          Both <strong>Personal Gmail Automation</strong> and
+          <strong>Sinan Tianji (Huger Backup)</strong> follow this commitment along with the
+          <a href="https://developers.google.com/terms">Google APIs Terms of Service</a>.
+        </p>
+      </section>
 
-    <h2>5. Revoking Access and Deleting Data</h2>
-    <p>
-      Access for either application may be revoked at any time from the Google Account permissions
-      page at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.
-      Revoking access immediately invalidates OAuth refresh tokens; deleting the local token file
-      removes all stored authorization state from the workstation.
-    </p>
+      <section aria-labelledby="s4-storage">
+        <h2 id="s4-storage">4. Data Storage, Security, and Retention</h2>
+        <h3>Storage and Security</h3>
+        <ul>
+          <li>
+            <strong>Local execution:</strong> Both apps run on the owner's local personal
+            workstation. No external application server or third-party cloud database is operated
+            to store Google user data; only owner-configured personal digest alerts are sent over
+            HTTPS to the owner's chosen private notification destination (such as a private Discord
+            channel).
+          </li>
+          <li>
+            <strong>Credential protection:</strong> OAuth 2.0 client credentials and refresh tokens
+            are stored locally on the workstation with owner-only file permissions, outside any code
+            repository.
+          </li>
+          <li>
+            <strong>Backup encryption:</strong> Sinan Tianji (Huger Backup) uses
+            <code>rclone&nbsp;crypt</code> to encrypt files locally before uploading them to Google
+            Drive.
+          </li>
+        </ul>
+        <h3>Retention</h3>
+        <ul>
+          <li>
+            <strong>OAuth credentials and tokens:</strong> Stay on the workstation until the owner
+            revokes access or deletes the local files.
+          </li>
+          <li>
+            <strong>Triage logs and metadata:</strong> Stay on the workstation only as long as
+            needed for operation. The owner can delete them at any time.
+          </li>
+          <li>
+            <strong>Personal digest notifications:</strong> Any digest summaries or alerts sent to
+            an owner-configured private webhook (such as a private Discord channel) remain in that
+            channel under that service's retention settings until the owner deletes them.
+          </li>
+          <li>
+            <strong>Gmail messages:</strong> Remain in the owner's Gmail account until the owner
+            modifies or deletes them.
+          </li>
+          <li>
+            <strong>Encrypted backup files:</strong> Remain in the owner's Google Drive until the
+            owner modifies or deletes them.
+          </li>
+        </ul>
+      </section>
 
-    <h2>6. Contact</h2>
-    <p>
-      Questions or privacy requests regarding <strong>Personal Gmail Automation</strong> or
-      <strong>Sinan Tianji (Huger Backup)</strong> may be directed to Wei Alexander Xin at
-      <a href="mailto:wei.alex.xin@gmail.com">wei.alex.xin@gmail.com</a>.
-    </p>
+      <section aria-labelledby="s5-revoke">
+        <h2 id="s5-revoke">5. Revoking Access and Deleting Data</h2>
+        <ul>
+          <li>
+            <strong>Revoke access:</strong> The owner can revoke either app's access through the
+            Google Account permissions page at
+            <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.
+            Revocation withdraws the app's authorization, invalidates its OAuth refresh tokens, and
+            stops future API access once it takes effect. It does not erase existing Gmail messages
+            or Google Drive backups.
+          </li>
+          <li>
+            <strong>Delete local data:</strong> The owner can delete credential files, tokens,
+            triage logs, and metadata from the workstation.
+          </li>
+          <li>
+            <strong>Delete Google account data:</strong> The owner can delete messages directly in
+            Gmail and encrypted backup files directly in Google Drive.
+          </li>
+          <li>
+            <strong>Delete notification history:</strong> The owner can delete any digest messages
+            or attachments posted to an owner-configured private webhook channel directly inside
+            that channel.
+          </li>
+        </ul>
+      </section>
 
-    <footer>
-      <p>
-        <a href="https://eggrollofchaos.github.io/">Home</a> &middot;
-        <a href="https://github.com/eggrollofchaos">GitHub</a> &middot;
-        Wei Alexander Xin
-      </p>
-    </footer>
+      <section aria-labelledby="s6-contact">
+        <h2 id="s6-contact">6. Contact</h2>
+        <p>
+          For privacy questions or requests about <strong>Personal Gmail Automation</strong> or
+          <strong>Sinan Tianji (Huger Backup)</strong>, contact Wei Alexander Xin at
+          <a href="mailto:wei.alex.xin@gmail.com">wei.alex.xin@gmail.com</a>.
+        </p>
+      </section>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p>
+          <a href="https://eggrollofchaos.github.io/">Home</a> &middot;
+          <a href="https://github.com/eggrollofchaos">GitHub</a> &middot;
+          Wei Alexander Xin
+        </p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
