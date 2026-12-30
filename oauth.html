@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="_v4vb79R9dZj4DYsikp07YHXlZosN1i6wEZtgyTbhco" />
+  <meta name="description" content="Google OAuth documentation for Personal Gmail Automation and Sinan Tianji (Huger Backup), two personal, single-user utilities maintained by Wei Alexander Xin.">
+  <meta name="color-scheme" content="light dark">
+  <title>Google OAuth Documentation - Personal Gmail Automation and Sinan Tianji (Huger Backup)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cstyle%3Epath%7Bstroke:%23005C48%7D@media%20(prefers-color-scheme:dark)%7Bpath%7Bstroke:%238EDAC1%7D%7D%3C/style%3E%3Cpath%20d='M2%208L5.5%2024L10%2012L14.5%2024L18%208M21%208L30%2024M30%208L21%2024'%20fill='none'%20stroke='%23005C48'%20stroke-width='2.75'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --paper: #FAFCFB;
+      --ink: #17241E;
+      --ink-quiet: #4E6158;
+      --accent: #005C48;
+      --underline: #5F8E80;
+      --rule: #CBD6D1;
+      --mark: #C0E8D8;
+
+      --serif: Charter, "Iowan Old Style", "Bitstream Charter", "Sitka Text", Cambria, "Liberation Serif", "Noto Serif", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Corbel, "Segoe UI", system-ui, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+      --size-name: clamp(2rem, 1.5rem + 2.2vw, 2.75rem);
+      --size-section: 1.375rem;
+      --size-title: 1.25rem;
+      --size-body: 1.0625rem;
+      --size-small: 0.9375rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101715;
+        --ink: #E5EEE9;
+        --ink-quiet: #ADC0B6;
+        --accent: #8EDAC1;
+        --underline: #4B8573;
+        --rule: #2E3D37;
+        --mark: #214F42;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: var(--size-body);
+      line-height: 1.58;
+    }
+
+    ::selection {
+      background: var(--mark);
+      color: var(--ink);
+    }
+
+    h1, h2, h3, p, ul { margin: 0; }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: var(--size-name);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      max-width: 61ch;
+      text-wrap: pretty;
+    }
+
+    p + p { margin-top: 0.85rem; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-line: underline;
+      text-decoration-color: var(--underline);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.19em;
+      text-decoration-skip-ink: auto;
+    }
+
+    a:hover {
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+    main:focus { outline: none; }
+
+    .skip-link {
+      position: absolute;
+      top: 0.75rem;
+      left: -9999px;
+      z-index: 1;
+      padding: 0.4rem 0.75rem;
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: var(--size-small);
+    }
+
+    .skip-link:focus { left: 1rem; }
+
+    .wrap {
+      max-width: 55rem;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    .rail {
+      color: var(--ink-quiet);
+      font-family: var(--sans);
+      font-size: var(--size-small);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Masthead */
+
+    .masthead { padding-top: 2rem; }
+
+    .home { margin-bottom: 1.25rem; }
+
+    .home a {
+      display: inline-block;
+      padding-block: 0.15rem;
+    }
+
+    .doc-meta {
+      margin-top: 1.1rem;
+      color: var(--ink-quiet);
+      font-family: var(--sans);
+      font-size: var(--size-small);
+      line-height: 1.55;
+    }
+
+    .doc-meta p + p { margin-top: 0.25rem; }
+
+    .doc-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* OAuth records */
+
+    .utilities {
+      margin-top: 2.25rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: var(--size-small);
+      line-height: 1.58;
+      color: var(--ink-quiet);
+    }
+
+    .utilities .group-heading {
+      font-family: var(--serif);
+      font-size: var(--size-section);
+      font-weight: 700;
+      letter-spacing: -0.006em;
+      color: var(--ink);
+    }
+
+    .section-intro { margin-top: 0.65rem; }
+
+    .record { margin-top: 2.25rem; }
+
+    .record h3 {
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: var(--size-body);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .record strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .record strong a {
+      color: var(--accent);
+    }
+
+    /* Footer */
+
+    .site-footer {
+      padding-top: 4.5rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.1rem 1.35rem;
+      padding: 0;
+      color: var(--ink-quiet);
+      list-style: none;
+      font-family: var(--sans);
+      font-size: var(--size-small);
+      line-height: 1.5;
+    }
+
+    .links li { padding-block: 0.15rem; }
+
+    @media screen and (min-width: 52em) {
+      .wrap { padding-inline: 1.5rem; }
+
+      .row {
+        display: grid;
+        grid-template-columns: 12rem minmax(0, 1fr);
+        column-gap: 3rem;
+        align-items: baseline;
+      }
+
+      .row > * { grid-column: 2; }
+
+      .row > .rail {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        margin-top: 0;
+        text-align: end;
+      }
+
+      .masthead { padding-top: 5rem; }
+
+      .home { margin-bottom: 0; }
+
+      .utilities {
+        margin-top: 3rem;
+        padding-top: 2.5rem;
+      }
+
+      .record h3 {
+        margin-bottom: 0;
+        font-size: var(--size-small);
+      }
+    }
+
+    @media print {
+      :root {
+        color-scheme: light;
+        --paper: #ffffff;
+        --ink: #000000;
+        --ink-quiet: #000000;
+        --accent: #000000;
+        --underline: #777777;
+        --rule: #000000;
+        --size-name: 22pt;
+        --size-section: 14pt;
+        --size-title: 12.5pt;
+        --size-body: 10.5pt;
+        --size-small: 9.5pt;
+      }
+
+      @page { margin: 2cm; }
+
+      .skip-link, nav { display: none; }
+
+      .wrap { max-width: none; padding-inline: 0; }
+
+      .masthead { padding-top: 0; }
+
+      .utilities { margin-top: 1.5rem; padding-top: 1.25rem; }
+
+      .site-footer { padding-top: 2rem; padding-bottom: 0; }
+
+      h2, h3 { break-after: avoid; }
+
+      .record { break-inside: avoid; }
+
+      p { orphans: 3; widows: 3; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="wrap masthead">
+    <div class="row">
+      <nav class="rail home" aria-label="Breadcrumb">
+        <a href="https://eggrollofchaos.github.io/">Home</a>
+      </nav>
+      <h1>Personal Utilities and Google OAuth Documentation</h1>
+      <div class="doc-meta">
+        <p>
+          Applies to: <strong>Personal Gmail Automation</strong> and
+          <strong>Sinan Tianji (Huger Backup)</strong>
+        </p>
+        <p>Single-user local workstation utilities operated by Wei Alexander Xin</p>
+        <p>
+          Privacy Policy:
+          <a href="https://eggrollofchaos.github.io/privacy.html">https://eggrollofchaos.github.io/privacy.html</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="utilities" aria-labelledby="oauth-heading">
+      <div class="row">
+        <h2 id="oauth-heading" class="group-heading">Authorized Applications</h2>
+        <p class="section-intro">
+          I maintain two personal utilities that use Google OAuth to access my own Google account.
+          Both run on my workstation, and I'm their only user. Neither offers public sign-up or
+          operates a multi-user backend.
+        </p>
+      </div>
+
+      <article class="record row" aria-labelledby="gmail-app">
+        <h3 id="gmail-app" class="rail">Personal Gmail Automation</h3>
+        <div>
+          <p>
+            <strong>Personal Gmail Automation</strong> uses the Gmail API to triage my inbox
+            notifications and archive routine automated receipts. It reads message headers, message
+            bodies, labels, and filter rules, applies labels and filters, and archives messages. If
+            I configure it to, it also sends me digest alerts over HTTPS through a private
+            notification webhook, such as a private Discord channel I control. These alerts include
+            message sender, subject, excerpts of message bodies, and an attached HTML digest.
+          </p>
+          <p>
+            OAuth 2.0 credentials stay on my workstation. There's no external application server or
+            multi-user backend.
+          </p>
+        </div>
+      </article>
+
+      <article class="record row" aria-labelledby="backup-app">
+        <h3 id="backup-app" class="rail">Sinan Tianji (Huger Backup)</h3>
+        <div>
+          <p>
+            <strong>Sinan Tianji (Huger Backup)</strong> backs up selected local folders with
+            <code>rclone</code> and the Google Drive API. It creates, reads, updates, and verifies
+            encrypted backup files, folders, and file metadata in a dedicated backup folder in my
+            Google Drive.
+          </p>
+          <p>
+            <code>rclone&nbsp;crypt</code> encrypts files on my workstation before upload, and
+            credentials stay local.
+          </p>
+        </div>
+      </article>
+
+      <article class="record row" aria-labelledby="privacy-summary">
+        <h3 id="privacy-summary" class="rail">Privacy and Google API Services User Data Policy</h3>
+        <div>
+          <p>
+            <strong>Personal Gmail Automation</strong> and
+            <strong>Sinan Tianji (Huger Backup)</strong> follow the
+            <a href="https://developers.google.com/terms">Google APIs Terms of Service</a> and the
+            <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+            including the Limited Use requirements.
+          </p>
+          <p>
+            Both apps run on my workstation and talk directly to Google APIs for my own Google
+            account. Message sender, subject, excerpts of message bodies, and attached HTML digests
+            go to a non-Google service only if I configure a private HTTPS notification webhook
+            (such as a private personal Discord channel) to send digest alerts to me alone. Neither
+            app shares Google user data with other users, sells or rents it, or uses it to serve
+            ads or to train or improve AI or machine learning models.
+          </p>
+          <p>
+            The <strong><a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a></strong>
+            covers what each app accesses, where data is stored, how long it's kept, and how to
+            revoke access or delete it.
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div class="row">
+      <ul class="links" role="list">
+        <li><a href="https://eggrollofchaos.github.io/">Home</a></li>
+        <li><a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a></li>
+        <li><a href="mailto:wei.alex.xin@gmail.com">wei.alex.xin@gmail.com</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
