@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="_v4vb79R9dZj4DYsikp07YHXlZosN1i6wEZtgyTbhco" />
-  <meta name="description" content="Wei Alexander Xin, AI/ML engineer and researcher with an MS in Computer Science from Columbia University. Also home to Personal Gmail Automation and Sinan Tianji (Huger Backup), two personal utilities.">
+  <meta name="description" content="Wei Alexander Xin, AI/ML engineer and researcher with an MS in Computer Science from Columbia University. Research on LLM evaluation, tool-using agents, mechanistic interpretability, and AI safety.">
   <meta name="color-scheme" content="light dark">
   <title>Wei Alexander Xin - AI/ML Engineer and Researcher</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cstyle%3Epath%7Bstroke:%23005C48%7D@media%20(prefers-color-scheme:dark)%7Bpath%7Bstroke:%238EDAC1%7D%7D%3C/style%3E%3Cpath%20d='M2%208L5.5%2024L10%2012L14.5%2024L18%208M21%208L30%2024M30%208L21%2024'%20fill='none'%20stroke='%23005C48'%20stroke-width='2.75'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -204,45 +204,6 @@
 
     .work > p { margin-top: 0.35rem; }
 
-    /* Utilities and OAuth documentation */
-
-    .utilities {
-      margin-top: 5.5rem;
-      padding-top: 2.5rem;
-      border-top: 1px solid var(--rule);
-      font-family: var(--sans);
-      font-size: var(--size-small);
-      line-height: 1.58;
-      color: var(--ink-quiet);
-      scroll-margin-top: 1rem;
-    }
-
-    .utilities .group-heading {
-      font-family: var(--serif);
-      font-size: var(--size-title);
-      color: var(--ink);
-    }
-
-    .section-intro { margin-top: 0.65rem; }
-
-    .record { margin-top: 2.25rem; }
-
-    .record h3 {
-      margin-bottom: 0.45rem;
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: var(--size-body);
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .record strong { font-weight: inherit; }
-
-    .record strong a {
-      font-weight: 600;
-      color: var(--accent);
-    }
-
     /* Footer */
 
     .site-footer {
@@ -287,11 +248,6 @@
         flex-direction: column;
         align-items: flex-end;
       }
-
-      .record h3 {
-        margin-bottom: 0;
-        font-size: var(--size-small);
-      }
     }
 
     @media print {
@@ -320,13 +276,11 @@
 
       .research { margin-top: 2rem; }
 
-      .utilities { margin-top: 2.5rem; padding-top: 1.5rem; }
-
       .site-footer { padding-top: 2rem; padding-bottom: 0; }
 
       h2, h3 { break-after: avoid; }
 
-      .work, .record { break-inside: avoid; }
+      .work { break-inside: avoid; }
 
       p { orphans: 3; widows: 3; }
     }
@@ -368,13 +322,6 @@
           <li><a href="https://www.linkedin.com/in/waximus/">LinkedIn</a></li>
           <li><a href="https://ironheartinsensate.medium.com/">Medium</a></li>
           <li><a href="https://www.lesswrong.com/users/wei-alexander-xin-alex">LessWrong</a></li>
-        </ul>
-      </div>
-      <div class="row">
-        <span class="rail" id="nav-site">Site</span>
-        <ul class="links" role="list" aria-labelledby="nav-site">
-          <li><a href="https://eggrollofchaos.github.io/oauth.html">OAuth Documentation</a></li>
-          <li><a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a></li>
         </ul>
       </div>
     </nav>
@@ -427,77 +374,6 @@
           logit-lens evidence can't distinguish removing a distress-like state from suppressing
           its expression. I outline probes and interventions that could.
         </p>
-      </article>
-    </section>
-
-    <section id="oauth" class="utilities" aria-labelledby="oauth-heading">
-      <div class="row">
-        <h2 id="oauth-heading" class="group-heading">Personal Utilities and Google OAuth Documentation</h2>
-        <p class="section-intro">
-          I maintain two personal utilities that use Google OAuth to access my own Google account.
-          Both run on my workstation, and I'm their only user. Standalone documentation also lives at
-          <a href="https://eggrollofchaos.github.io/oauth.html">oauth.html</a>.
-        </p>
-      </div>
-
-      <article class="record row" aria-labelledby="gmail-app">
-        <h3 id="gmail-app" class="rail">Personal Gmail Automation</h3>
-        <div>
-          <p>
-            <strong>Personal Gmail Automation</strong> uses the Gmail API to triage my inbox
-            notifications and archive routine automated receipts. It reads message headers, message
-            bodies, labels, and filter rules, applies labels and filters, and archives messages. If
-            I configure it to, it also sends me digest alerts over HTTPS through a private
-            notification webhook, such as a private Discord channel I control. These alerts include
-            message sender, subject, excerpts of message bodies, and an attached HTML digest.
-          </p>
-          <p>
-            OAuth 2.0 credentials stay on my workstation. There's no external application server or
-            multi-user backend.
-          </p>
-        </div>
-      </article>
-
-      <article class="record row" aria-labelledby="backup-app">
-        <h3 id="backup-app" class="rail">Sinan Tianji (Huger Backup)</h3>
-        <div>
-          <p>
-            <strong>Sinan Tianji (Huger Backup)</strong> backs up selected local folders with
-            <code>rclone</code> and the Google Drive API. It creates, reads, updates, and verifies
-            encrypted backup files, folders, and file metadata in a dedicated backup folder in my
-            Google Drive.
-          </p>
-          <p>
-            <code>rclone&nbsp;crypt</code> encrypts files on my workstation before upload, and
-            credentials stay local.
-          </p>
-        </div>
-      </article>
-
-      <article class="record row" aria-labelledby="privacy-summary">
-        <h3 id="privacy-summary" class="rail">Privacy and Google API Services User Data Policy</h3>
-        <div>
-          <p>
-            <strong>Personal Gmail Automation</strong> and
-            <strong>Sinan Tianji (Huger Backup)</strong> follow the
-            <a href="https://developers.google.com/terms">Google APIs Terms of Service</a> and the
-            <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
-            including the Limited Use requirements.
-          </p>
-          <p>
-            Both apps run on my workstation and talk directly to Google APIs for my own Google
-            account. Message sender, subject, excerpts of message bodies, and attached HTML digests
-            go to a non-Google service only if I configure a private HTTPS notification webhook
-            (such as a private personal Discord channel) to send digest alerts to me alone. Neither
-            app shares Google user data with other users, sells or rents it, or uses it to serve
-            ads or to train or improve AI or machine learning models.
-          </p>
-          <p>
-            The <strong><a href="https://eggrollofchaos.github.io/privacy.html">Privacy Policy</a></strong>
-            covers what each app accesses, where data is stored, how long it's kept, and how to
-            revoke access or delete it.
-          </p>
-        </div>
       </article>
     </section>
   </main>
